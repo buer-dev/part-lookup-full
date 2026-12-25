@@ -97,7 +97,7 @@ function render(){
 }
 function fill(i){const r=window._hits[i],el=document.getElementById('d'+i);if(el.dataset.done)return;el.dataset.done=1;
  el.innerHTML=`<div class="qrbox"><div id="qr${i}"></div><div class="tip">二维码内容 · 仅零件号 ${esc(r[0])}</div></div>
- <div class="detail">零件名称：${esc(r[1])||'未录入'}<br>存储库位：${esc(r[2])||'未录入'}<br>拣配库位：${esc(r[3])||'未录入'}${r[4]?'<br>规格：'+esc(r[4]):''}${r[5]?'<br>线体：'+esc(r[5]):''}${r[6]?'<br>路径：'+esc(r[6]):''}</div>
+ <div class="detail">零件名称：${esc(r[1])||'未录入'}<br>拣配库位：${esc(r[3])||'未录入'}${r[4]?'<br>规格：'+esc(r[4]):''}${r[5]?'<br>线体：'+esc(r[5]):''}${r[6]?'<br>路径：'+esc(r[6]):''}</div>
  <div class="btns"><button class="btn primary" onclick="event.stopPropagation();dl(${i})">下载二维码</button><button class="btn ghost" onclick="event.stopPropagation();copyPN('${r[0]}')">复制零件号</button></div>`;
  new QRCode(document.getElementById('qr'+i),{text:r[0],width:220,height:220,correctLevel:QRCode.CorrectLevel.M});}
 function toggle(i){const el=document.getElementById('d'+i);const open=el.style.display!='none';el.style.display=open?'none':'block';if(!open)fill(i)}
