@@ -13,7 +13,7 @@ h1{font-size:21px;margin:0}.sub{color:#5a6b84;font-size:13px;margin-top:4px}
 .card{background:#fff;border-radius:16px;padding:18px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:pointer}
 .pnnum{font-family:ui-monospace,Menlo,monospace;font-size:24px;font-weight:800;word-break:break-all}
 .hl{color:#1450d8}.name{font-size:17px;margin-top:6px}
-.tag{display:inline-block;background:#e3edff;color:#1450d8;border-radius:8px;padding:3px 9px;font-size:13px;margin-top:8px}
+.tags{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}.tag{display:inline-block;white-space:nowrap;flex:0 1 auto;background:#e3edff;color:#1450d8;border-radius:8px;padding:3px 9px;font-size:13px}
 .meta{display:flex;justify-content:space-between;color:#5a6b84;font-size:14px;margin:14px 2px 0}
 .qrbox{text-align:center;margin-top:16px}.qrbox>div{display:inline-block}
 .detail{border:1.5px dashed #c4d2e6;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px;line-height:2;text-align:left}
@@ -26,6 +26,7 @@ h1{font-size:21px;margin:0}.sub{color:#5a6b84;font-size:13px;margin-top:4px}
 .nav button.on{color:#1450d8;font-weight:700}
 .stat{display:flex;gap:10px;margin-top:14px}.stat div{flex:1;background:#fff;border-radius:14px;padding:16px;text-align:center}
 .stat b{font-size:24px;display:block}.stat span{color:#5a6b84;font-size:13px}
+@media(max-width:420px){.tag{font-size:12px;padding:3px 6px}}
 </style></head><body><div class="wrap">
 <div class="head"><div class="pn">PN</div><div><h1>零件号速查 · 二维码生成</h1><div class="sub" id="stat"></div></div></div>
 <div id="pageQ">
@@ -89,7 +90,7 @@ function render(){
  hits.slice(0,100).forEach((r,i)=>{
   const idx=r[0].toUpperCase().indexOf(up);
   const num=idx<0?esc(r[0]):esc(r[0].slice(0,idx))+'<span class="hl">'+esc(r[0].slice(idx,idx+v.length))+'</span>'+esc(r[0].slice(idx+v.length));
-  h+=`<div class="card" onclick="toggle(${i})"><div class="pnnum">${num}</div><div class="name">${esc(r[1])}</div>${r[3]?`<span class="tag">拣配 ${esc(r[3])}</span>`:''} ${r[5]?`<span class="tag">线体 ${esc(r[5])}</span>`:''} ${r[6]?`<span class="tag">路径 ${esc(r[6])}</span>`:''}<div id="d${i}" style="display:${hits.length==1?'block':'none'}"></div></div>`;
+  h+=`<div class="card" onclick="toggle(${i})"><div class="pnnum">${num}</div><div class="name">${esc(r[1])}</div><div class="tags">${r[3]?`<span class="tag">拣配 ${esc(r[3])}</span>`:''} ${r[5]?`<span class="tag">线体 ${esc(r[5])}</span>`:''} ${r[6]?`<span class="tag">路径 ${esc(r[6])}</span>`:''}</div><div id="d${i}" style="display:${hits.length==1?'block':'none'}"></div></div>`;
  });
  if(hits.length>100)h+=`<div class="tip">只显示前 100 条，请输入更多位缩小范围</div>`;
  res.innerHTML=h;window._hits=hits;
