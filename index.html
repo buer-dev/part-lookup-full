@@ -89,7 +89,7 @@ function render(){
  hits.slice(0,100).forEach((r,i)=>{
   const idx=r[0].toUpperCase().indexOf(up);
   const num=idx<0?esc(r[0]):esc(r[0].slice(0,idx))+'<span class="hl">'+esc(r[0].slice(idx,idx+v.length))+'</span>'+esc(r[0].slice(idx+v.length));
-  h+=`<div class="card" onclick="toggle(${i})"><div class="pnnum">${num}</div><div class="name">${esc(r[1])}</div>${r[3]?`<span class="tag">拣配 ${esc(r[3])}</span>`:''} ${r[5]?`<span class="tag">线体 ${esc(r[5])}</span>`:''}<div id="d${i}" style="display:${hits.length==1?'block':'none'}"></div></div>`;
+  h+=`<div class="card" onclick="toggle(${i})"><div class="pnnum">${num}</div><div class="name">${esc(r[1])}</div>${r[3]?`<span class="tag">拣配 ${esc(r[3])}</span>`:''} ${r[5]?`<span class="tag">线体 ${esc(r[5])}</span>`:''} ${r[6]?`<span class="tag">路径 ${esc(r[6])}</span>`:''}<div id="d${i}" style="display:${hits.length==1?'block':'none'}"></div></div>`;
  });
  if(hits.length>100)h+=`<div class="tip">只显示前 100 条，请输入更多位缩小范围</div>`;
  res.innerHTML=h;window._hits=hits;
